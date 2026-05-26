@@ -1,0 +1,152 @@
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb custom-breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+    <li class="breadcrumb-item"><a href="/contactos">Contactos</a></li>
+    <li class="breadcrumb-item active">Nuevo Contacto</li>
+  </ol>
+</nav>
+
+<!-- Encabezado -->
+<div class="page-header mb-4">
+  <h2 class="page-title mb-1">
+    <i class="bi bi-person-plus-fill me-2"></i>Nuevo Contacto
+  </h2>
+  <p class="page-subtitle mb-0">Completa el formulario para registrar un nuevo contacto.</p>
+</div>
+
+<!-- Errores de validación -->
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+      <strong>Por favor corrige los siguientes errores:</strong>
+    </div>
+    <ul class="mb-0 ps-3">
+      <% errors.forEach(err => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<!-- Formulario -->
+<div class="form-card">
+  <div class="form-card-header">
+    <i class="bi bi-card-list me-2"></i>Información del Contacto
+  </div>
+  <div class="form-card-body">
+
+    <form action="/contactos" method="POST" novalidate>
+
+      <div class="row g-4">
+
+        <!-- Nombre -->
+        <div class="col-md-6">
+          <label for="nombre" class="form-label-custom">
+            <i class="bi bi-person me-1"></i>Nombre <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-control form-control-custom"
+            placeholder="Ej: Juan"
+            value="<%= formData.nombre || '' %>"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <!-- Apellido -->
+        <div class="col-md-6">
+          <label for="apellido" class="form-label-custom">
+            <i class="bi bi-person me-1"></i>Apellido <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="apellido"
+            name="apellido"
+            class="form-control form-control-custom"
+            placeholder="Ej: Pérez"
+            value="<%= formData.apellido || '' %>"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <!-- Teléfono -->
+        <div class="col-md-6">
+          <label for="telefono" class="form-label-custom">
+            <i class="bi bi-telephone me-1"></i>Teléfono <span class="text-danger">*</span>
+          </label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            class="form-control form-control-custom"
+            placeholder="Ej: +51 987 654 321"
+            value="<%= formData.telefono || '' %>"
+            maxlength="20"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label for="email" class="form-label-custom">
+            <i class="bi bi-envelope me-1"></i>Correo Electrónico <span class="text-danger">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control form-control-custom"
+            placeholder="Ej: juan.perez@email.com"
+            value="<%= formData.email || '' %>"
+            maxlength="150"
+            required
+          />
+        </div>
+
+        <!-- Dirección -->
+        <div class="col-12">
+          <label for="direccion" class="form-label-custom">
+            <i class="bi bi-geo-alt me-1"></i>Dirección
+            <small class="text-muted fw-normal">(opcional)</small>
+          </label>
+          <input
+            type="text"
+            id="direccion"
+            name="direccion"
+            class="form-control form-control-custom"
+            placeholder="Ej: Av. Arequipa 1234, Lima"
+            value="<%= formData.direccion || '' %>"
+            maxlength="255"
+          />
+        </div>
+
+        <!-- Nota campos obligatorios -->
+        <div class="col-12">
+          <small class="text-muted">
+            <span class="text-danger">*</span> Campos obligatorios
+          </small>
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions mt-4">
+        <a href="/contactos" class="btn btn-outline-secondary btn-form-cancel">
+          <i class="bi bi-arrow-left me-1"></i>Cancelar
+        </a>
+        <button type="submit" class="btn btn-form-submit">
+          <i class="bi bi-floppy-fill me-1"></i>Guardar Contacto
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

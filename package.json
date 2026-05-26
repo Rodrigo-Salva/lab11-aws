@@ -1,0 +1,32 @@
+{
+  "name": "crud-contactos-sequelize",
+  "version": "1.0.0",
+  "description": "Aplicación CRUD de gestión de contactos con Node.js, Express, Sequelize y MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.10.0",
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4",
+    "sequelize-cli": "^6.6.2"
+  },
+  "keywords": [
+    "crud",
+    "contactos",
+    "sequelize",
+    "express",
+    "mysql"
+  ],
+  "author": "Laboratorio AWS - Tecsup",
+  "license": "MIT"
+}
